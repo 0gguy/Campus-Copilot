@@ -1,26 +1,36 @@
 @import "tailwindcss";
+@plugin "@tailwindcss/typography";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --cc-bg: #07070b;
+  --cc-panel: rgba(255, 255, 255, 0.05);
+  --cc-accent: #b22222;
+  --cc-accent-glow: rgba(178, 34, 34, 0.45);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html,
+body {
+  height: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100%;
+  color: #ffffff;
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  background-color: var(--cc-bg);
+  background-image:
+    radial-gradient(1200px 600px at 20% -10%, rgba(178, 34, 34, 0.22), transparent 55%),
+    radial-gradient(900px 500px at 90% 10%, rgba(255, 255, 255, 0.06), transparent 50%),
+    radial-gradient(800px 500px at 50% 110%, rgba(178, 34, 34, 0.12), transparent 55%);
+  background-attachment: fixed;
+}
+
+::selection {
+  background: rgba(178, 34, 34, 0.35);
+  color: #fff;
 }
